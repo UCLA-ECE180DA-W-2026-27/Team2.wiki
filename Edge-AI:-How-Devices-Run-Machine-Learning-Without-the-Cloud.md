@@ -1,0 +1,1 @@
+This page will explore how embedded devices execute machine learning models locally, including model optimization, hardware acceleration, and real-time inference.
