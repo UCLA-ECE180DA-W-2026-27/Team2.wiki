@@ -23,3 +23,12 @@ Light sensors measure the intensity and amount of light reaching a plant.
 Even though light is necessary for photosynthesis, it is important to acknowledge that different plant species have different needs and thresholds. Some plants thrive in direct sunlight, while others grow better under indirect light, or even unnatural light.
 A monitoring system can be helpful in the sense that different times throughout the day will expose the plant to different measures of light and suggest to users whether their plants are receiving suitable light exposure.
 An important note is that the light sensors need to collect data over time because instantaneous light intensity alone does not provide a complete picture. Measurements taken throughout the day may offer a more useful and accurate representation of the plant's overall light exposure and work hand in hand with the current temperature, which is processed by the temperature and humidity sensors. 
+
+# **Edge Computing and Artificial Intelligence**
+Usually, systems use traditional cloud-based processes that often send collected data to remote servers for processing. In contrast, edge computing takes a different approach by performing some of the processing closer to where the data is generated instead.
+For smart plant monitoring, the plant’s environment will have an ‘edge device’ that can receive sensor data and camera images.
+For sprout scout, we use the Rubik Pi as an edge device platform for this purpose, which is included and elaborated on in the Sprout Scout architecture proposal.
+The Rubik Pi serves the purpose of being the central processing device responsible for collecting sensor readings, dealing with the measured data, and supporting computer vision processing by transmitting this information to a platform where we can turn the data into a user-interface friendly software. 
+For example, a camera connected to an edge device can capture images of plant leaves and the growth of the plant over time such that we ensure the structure is healthy and strong. A software model may then analyze the images to identify plant species, detect visible changes in leaf or overall appearance, or compare growth rate/structure across different photographed data.
+A down side to edge devices is that they also have limitations in computing power, memory, and energy consumption. Overtime, sustaining them might be time-consuming on its own. To maximize efficiency, developers must therefore balance model accuracy (data collection and usage), processing speed, and available hardware resources.
+
