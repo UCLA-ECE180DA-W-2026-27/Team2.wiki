@@ -1,16 +1,16 @@
-### **Introduction**
+# ### **Introduction**
 
 Keeping plants healthy can be challenging, especially for beginners who may not understand how environmental conditions affect plant growth. Plant health is mainly composed of soil moisture, temperature, humidity, and sunlight. Without tools that provide accurate information, plant owners may resort to eyeballing or using Chat GPT to diagnose the issue, which often results in overwatering their plants, exposing them to insufficient sunlight, or overlook early signs of disease. The Internet of Things (IoT) connects physical sensors to devices that collect environmental information, and provide more detailed insights into a plant's growing conditions using artificial intelligence. Smart plant monitoring allows users to receive measurements, notifications, and recommendations based on environmental data, instead of relying entirely on observations. One example of this approach is Sprout Scout, an AI-assisted plant monitoring system that combines environmental sensors and a mobile application to make plant-care more accessible, interactive, and accurate. 
 
-### **Background: What Is IoT?**
+# ### **Background: What Is IoT?**
 
 The Internet of Things is the integration of sensors, software, and communication. A basic system involves three main processes: data collection, communication, and data processing. Sensors collect information from the environment, then communication technologies exchange this information, and software processes the data into something useful that can be displayed for users. In agriculture, IoT systems can monitor environmental conditions and help farmers make more informed decisions about hydration, temperature, and crop management. For example, a soil moisture sensor can measure the amount of water present in the soil. These measurements can then be transmitted to a computing device, which compares them to a preset of coded data. If the moisture level falls below the typically desired range, the system may generate a notification reminding the user to water the plant. This process reduces the need for uncertain and constant checking in. Instead, it allows users to make educated decisions based on accurately measured conditions.
 
-### **Environmental Sensors in Smart Plant Monitoring**
+# ### **Environmental Sensors in Smart Plant Monitoring**
 
 Environmental sensors are the components of plant monitoring systems that convert physical conditions into computable data. 
 
-## **Soil Moisture Sensors**
+## ## **Soil Moisture Sensors**
 
 Firstly, the soil moisture sensors measure the moisture conditions within the soil. Then, the system considers the species of the plant since different types of plants require different moisture levels. Lastly, these measurements can be used to determine suggestions on whether a plant may need additional/less water. For example, a plant that prefers consistently moist soil may require watering sooner than a drought-tolerant plant right next to it. A downside to soil moisture readings is that they are sensitive to external factors like sensor placement, soil composition, and calibration. A mistake in one of these factors can result in inaccurate suggestions.
 
