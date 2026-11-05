@@ -17,3 +17,9 @@ Firstly, the soil moisture sensors measure the moisture conditions within the so
 ## **Temperature and Humidity Sensors** 
 
 Temperature and humidity sensors measure the surroundings of a plant. Temperature affects processes such as germination, photosynthesis, and growth. Meanwhile, humidity affects evaporation rates, which affect water loss. By continuously monitoring the plant’s surrounding conditions, a smart system can identify when a plant needs adjustments in the temperature, or if there has been undesired temperature change.
+
+## **Light Sensors**
+Light sensors measure the intensity and amount of light reaching a plant.
+Even though light is necessary for photosynthesis, it is important to acknowledge that different plant species have different needs and thresholds. Some plants thrive in direct sunlight, while others grow better under indirect light, or even unnatural light.
+A monitoring system can be helpful in the sense that different times throughout the day will expose the plant to different measures of light and suggest to users whether their plants are receiving suitable light exposure.
+An important note is that the light sensors need to collect data over time because instantaneous light intensity alone does not provide a complete picture. Measurements taken throughout the day may offer a more useful and accurate representation of the plant's overall light exposure and work hand in hand with the current temperature, which is processed by the temperature and humidity sensors. 
