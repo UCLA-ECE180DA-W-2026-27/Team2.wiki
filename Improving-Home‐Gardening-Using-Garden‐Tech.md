@@ -9,7 +9,9 @@ The Internet of Things is the integration of sensors, software, and communicatio
 **Environmental Sensors in Smart Plant Monitoring **
 
 Environmental sensors are the components of plant monitoring systems that convert physical conditions into computable data. 
+
 **Soil Moisture Sensors **
+
 Firstly, the soil moisture sensors measure the moisture conditions within the soil. Then, the system considers the species of the plant since different types of plants require different moisture levels. Lastly, these measurements can be used to determine suggestions on whether a plant may need additional/less water. For example, a plant that prefers consistently moist soil may require watering sooner than a drought-tolerant plant right next to it. A downside to soil moisture readings is that they are sensitive to external factors like sensor placement, soil composition, and calibration. A mistake in one of these factors can result in inaccurate suggestions.
 
 **Temperature and Humidity Sensors** 
