@@ -1,4 +1,4 @@
-### **Introduction **
+### **Introduction**
 
 Keeping plants healthy can be challenging, especially for beginners who may not understand how environmental conditions affect plant growth. Plant health is mainly composed of soil moisture, temperature, humidity, and sunlight. Without tools that provide accurate information, plant owners may resort to eyeballing or using Chat GPT to diagnose the issue, which often results in overwatering their plants, exposing them to insufficient sunlight, or overlook early signs of disease. The Internet of Things (IoT) connects physical sensors to devices that collect environmental information, and provide more detailed insights into a plant's growing conditions using artificial intelligence. Smart plant monitoring allows users to receive measurements, notifications, and recommendations based on environmental data, instead of relying entirely on observations. One example of this approach is Sprout Scout, an AI-assisted plant monitoring system that combines environmental sensors and a mobile application to make plant-care more accessible, interactive, and accurate. 
 
