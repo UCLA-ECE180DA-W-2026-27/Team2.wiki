@@ -1,6 +1,6 @@
 # Edge AI: How Devices Run Machine Learning Without the Cloud
 
-**Introduction**
+******Introduction******
 
 Artificial intelligence is becoming increasingly common in everyday technology, from smartphones that recognize faces to security cameras that detect movement and wearable devices that monitor health. Traditionally, many AI applications have relied on cloud computing, where data is sent to remote servers for processing. While cloud-based AI provides access to powerful computational resources, it also introduces limitations such as network latency, internet dependency, and potential privacy concerns.
 
@@ -10,7 +10,7 @@ This approach is particularly useful for embedded systems and Internet of Things
 
 This article explores how Edge AI works, the hardware and software that make it possible, techniques used to optimize machine learning models, and the trade-offs engineers must consider when designing edge-based systems.
 
-**What Is Edge AI?**
+****What Is Edge AI?****
 
 Edge AI refers to the execution of artificial intelligence algorithms on devices located close to where data is generated. These devices can include smartphones, cameras, robots, microcontrollers, and embedded computing boards.
 
