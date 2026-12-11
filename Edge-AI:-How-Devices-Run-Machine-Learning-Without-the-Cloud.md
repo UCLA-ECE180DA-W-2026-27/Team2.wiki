@@ -59,7 +59,9 @@ Quantization represents model weights and, in some cases, intermediate activatio
 Quantization is more than simply rounding a floating-point number. A typical affine mapping converts a real value \(r\) into an integer value \(q\):
 
 $$
-q = \operatorname{clamp}\left(\operatorname{round}\left(\frac{r}{s}\right)+z,\ q_{\min},q_{\max}\right)
+$$
+q = \mathrm{clamp}\left(\mathrm{round}\left(\frac{r}{s}\right)+z,\ q_{\min},q_{\max}\right)
+$$
 $$
 
 Here, \(s\) is the **scale**, which determines the real-value interval represented by each integer step; \(z\) is the **zero-point**, the integer value corresponding to real zero; and the clamp operation restricts the result to the supported integer range. Dequantization approximately reverses the mapping:
