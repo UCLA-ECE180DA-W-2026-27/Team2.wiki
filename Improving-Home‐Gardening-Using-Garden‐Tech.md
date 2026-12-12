@@ -74,11 +74,24 @@ flowchart TD
 ## **Plant Imaging** ##
 A camera connected to an edge device can capture images of plant leaves and the growth of the plant over time, ensuring that the structure is healthy and strong. A computer vision model may then analyze the images to identify plant species, detect visible changes in leaf or overall appearance, or compare growth rate/structure across different photographed data.
 
+# **Recommendation Algorithm** #
+Instead of applying the same threshold for all plants, this rule-based algorithm retrieves information through the Perenual API stores in the software called Supabase. 
+For example, this algorithm can figure out the minimum and maximum accepted values for moisture levels using calibrations and using preexisting information about the same type of plant. This comparison allows the algorithm to come to a conclusion such that the sensor information reads similar values to the Perenual database values after user-action is taken.
+A similar course of action is taken for each of the sensors.
+
+#Implementation and Testing** #
+The software architecture uses python and FastAPI for the backend. For frontend, it uses React and Typescript.
+The frontend provides an interface for the users to be able to communicate with the backend indirectly. 
+In order for accurate testing to take place, individual testing should happen before combined testing. Hardware testing can look like reading measurements of different plants' needs under different environments. Meanwhile, software testing can look like inserting chosen values and acquiring specific recommendations that developers look for.
+End-to-end system testing should validate whether the combination of the above methods is correctly processed and communicated to users. The end goal is to ensure accurate sensor calculations, communication, recommendation algorithm, and user-interface.  
+
+<img width="347" height="1007" alt="Screenshot 2026-11-30 155030" src="https://github.com/user-attachments/assets/b92ea270-ba07-4845-bda7-24d1813e46e3" />
+
 # **Limitations and Future Developments** #
 A disadvantage to edge devices is their limitations in computing power, memory, and energy consumption. Overtime, sustaining them might be time-consuming on its own. To maximize efficiency, developers must therefore balance model accuracy, energy consumption, processing speed, and available hardware resources.
 
 # **Conclusion** #
-Combining IoT, edge computing, and environmental sensors allows technology to improve the quality of a gardener's experience by doing the hidden labor work and by providing insight on the needs of a user's plant. By identifying the deficiency in soil moisture, temperature, and light exposure over time without investing an unnecessary amount of time, Root Cause creates an efficient product that carries most of the trial-and-error burden.
+Combining IoT, edge computing, and environmental sensors allows technology to improve the quality of a gardener's experience by doing the hidden labor work and by providing insight on the needs of a user's plant. By identifying the deficiency in soil moisture, temperature, and light exposure over time without investing an unnecessary amount of time, Root Cause creates an efficient product that carries most of the trial-and-error burden. However, sensor calibration plays a core part in the reliability in the product. With proper resources, this product can allow individuals with no gardening experience to achieve professional results.
 
 # **Refrences** #
 [1] M. Ayaz, M. Ammad-Uddin, Z. Sharif, A. Mansour, and E. H. M. Aggoune, "Internet-of-Things (IoT)-Based Smart Agriculture: Toward Making the Fields Talk," *IEEE Access*, vol. 7, pp. 129551–129583, 2019, doi: 10.1109/ACCESS.2019.2932609.
