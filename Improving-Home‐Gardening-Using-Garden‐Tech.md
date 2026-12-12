@@ -16,12 +16,14 @@ The figure above is system architecture that is specific to Root Cause, but is a
 Environmental sensors are the components of plant monitoring systems that convert physical conditions into computable data. Root Cause uses 3 main sensors: soil moisture, temperature, and light. Technically, a camera is a (visual) fourth sensor.
 
 ## **Soil Moisture Sensors**
-
 Firstly, the soil moisture sensors measure the moisture conditions within the soil. Then, the system considers the species of the plant since different types of plants require different moisture levels. Lastly, these measurements can be used to determine suggestions on whether a plant may need additional/less water. For example, a plant that prefers consistently moist soil may require watering sooner than a drought-tolerant plant right next to it. A downside to soil moisture readings is that they are sensitive to external factors like sensor placement, soil composition, and calibration. A mistake in one of these factors can result in inaccurate suggestions. Root Cause uses the capacitive Adafruit STEMMA soil sensor. This sensor has the ability to identify the dielectric change in the soil, which is important for detecting the amount of hydration present. Once this identification takes place, it is transmitted through the circuit interface (I2C) [2]. This process is possible because of the calibration using wet, dry, and damp soil.
+<img width="404" height="304" alt="Screenshot 2026-12-11 210043" src="https://github.com/user-attachments/assets/4ff47c52-120d-4e26-9231-77ab9234a806" />
+
 
 ## **Temperature Sensors** 
-
 Temperature sensors measure the surroundings of a plant. Temperature affects processes such as germination, photosynthesis, and growth. By continuously monitoring the plant’s surrounding conditions, a smart system can identify when a plant needs adjustments in the temperature, or if there has been undesired temperature change. Root Cause uses the MCP9808 temperature sensor that produces a voltage directly proportional to the temperature through a semiconductor bandgap. This voltage is then converted to intelligible temperature through analog-to-digital conversion. consequently, this number interacts with our previously mentioned I2C where it ranges from -20 °C and 100°C [3].
+
+<img width="402" height="311" alt="Screenshot 2026-12-11 210125" src="https://github.com/user-attachments/assets/63f00850-9e9f-4a05-87c9-bb98154bbe60" />
 
 ## **Light Sensors**
 Light sensors measure the intensity and amount of light reaching a plant.
@@ -29,6 +31,8 @@ Even though light is necessary for photosynthesis, it is important to acknowledg
 A monitoring system can be helpful due to the varying hours throughout the day will expose the plant to different measures of light.
 An important note is that the light sensors need to collect data over time because instantaneous light intensity alone does not provide a complete picture. Measurements taken throughout the day may offer a more useful and accurate representation of the plant's overall light exposure affects temperature, and so it inevitably works with the temperature sensors.
 Root Cause uses the BH1750 ambient light sensor that has a photodiode which provides an electrical signal. Eventually, the I2C converts that signal into a digital measurement (lux) [4]. Positioning is very important for this sensor since it requires the light exposure near the leaves.
+<img width="402" height="309" alt="Screenshot 2026-12-11 205928" src="https://github.com/user-attachments/assets/03096c7f-67b7-43e4-a257-c8d53033e26e" />
+
 
 ## **Sensor Connections** ##
 All of these sensors are interconnected through 2 signal lines (Serial Data (SDA) and Serial Clock (SCL)) and a communication bus.
