@@ -85,7 +85,7 @@ The frontend provides an interface for the users to be able to communicate with 
 In order for accurate testing to take place, individual testing should happen before combined testing. Hardware testing can look like reading measurements of different plants' needs under different environments. Meanwhile, software testing can look like inserting chosen values and acquiring specific recommendations that developers look for.
 End-to-end system testing should validate whether the combination of the above methods is correctly processed and communicated to users. The end goal is to ensure accurate sensor calculations, communication, recommendation algorithm, and user-interface.  
 
-<img width="147" height="285" alt="Screenshot 2026-11-30 155030" src="https://github.com/user-attachments/assets/b92ea270-ba07-4845-bda7-24d1813e46e3" />
+<img width="220.5" height="427.5" alt="Screenshot 2026-11-30 155030" src="https://github.com/user-attachments/assets/b92ea270-ba07-4845-bda7-24d1813e46e3" />
 
 # **Limitations and Future Developments** #
 A disadvantage to edge devices is their limitations in computing power, memory, and energy consumption. Overtime, sustaining them might be time-consuming on its own. To maximize efficiency, developers must therefore balance model accuracy, energy consumption, processing speed, and available hardware resources.
