@@ -30,14 +30,42 @@ A monitoring system can be helpful due to the varying hours throughout the day w
 An important note is that the light sensors need to collect data over time because instantaneous light intensity alone does not provide a complete picture. Measurements taken throughout the day may offer a more useful and accurate representation of the plant's overall light exposure affects temperature, and so it inevitably works with the temperature sensors.
 Root Cause uses the BH1750 ambient light sensor that has a photodiode which provides an electrical signal. Eventually, the I2C converts that signal into a digital measurement (lux) [4]. Positioning is very important for this sensor since it requires the light exposure near the leaves.
 
-Lastly, all of these sensors are interconnected through 2 signal lines (Serial Data (SDA) and Serial Clock (SCL)) and a communication bus.
+## **Sensor Connections** ##
+All of these sensors are interconnected through 2 signal lines (Serial Data (SDA) and Serial Clock (SCL)) and a communication bus.
 
 
 # **Edge Computing and Artificial Intelligence**
 Usually, systems use traditional cloud-based processes that often send collected data to remote servers for processing. In contrast, edge computing takes a different approach by performing some of the processing closer to where the data is generated instead.
 For smart plant monitoring, the plant’s environment will have an ‘edge device’ that can receive sensor data and camera images.
-For Root Cause, we use the Rubik Pi as an edge device platform for this purpose, which is included and elaborated on in the Root Cause architecture proposal.
-The Rubik Pi serves the purpose of being the central processing device responsible for collecting sensor readings, dealing with the measured data, and supporting computer vision processing by transmitting this information to a platform where we can turn the data into a user-interface friendly software. 
+For Root Cause, we use the Rubik Pi as an edge device platform for this purpose.
+
+The Rubik Pi serves as the central processing device that is responsible for collecting sensor readings, conversion of the measured data, and supporting computer vision processing by transmitting this information to a platform where we can turn the data into a user-interface friendly software. 
+For example MCP9808 and BH1750 provide digital temperature and light measurements, respectively. The communication between these sensors takes place through the I2C where device can separately access converted data. Finally, the sensor data synchronizes with the cloud and through a specie-specific local/API database, the databases are compared for educated suggestions.
+
+
+```mermaid
+flowchart TD
+    A["Environmental Sensor Readings<br/>Soil Moisture, Temperature, Light"]
+    B["I2C Communication<br/>Digital Transmission"]
+    C["RUBIK Pi<br/>Local Data Acquisition"]
+    D["Calibration and Unit Conversion<br/>Moisture (%), Temperature (°C), Light (lux)"]
+    E["Cloud Synchronization"]
+    F["Recommendation Engine<br/>Compare with Plant-Specific Requirements"]
+    G["User Application<br/>Personalized Care Recommendations"]
+
+    A --> B --> C --> D --> E --> F --> G
+
+    classDef hardware fill:#dbeafe,stroke:#2563eb,color:#000;
+    classDef processing fill:#dcfce7,stroke:#16a34a,color:#000;
+    classDef decision fill:#fef3c7,stroke:#d97706,color:#000;
+
+    class A,B,C hardware;
+    class D,E processing;
+    class F,G decision;
+```
+
+
+
 For example, a camera connected to an edge device can capture images of plant leaves and the growth of the plant over time such that we ensure the structure is healthy and strong. A software model may then analyze the images to identify plant species, detect visible changes in leaf or overall appearance, or compare growth rate/structure across different photographed data.
 A down side to edge devices is that they also have limitations in computing power, memory, and energy consumption. Overtime, sustaining them might be time-consuming on its own. To maximize efficiency, developers must therefore balance model accuracy (data collection and usage), processing speed, and available hardware resources.
 
