@@ -17,6 +17,7 @@ Environmental sensors are the components of plant monitoring systems that conver
 
 ## **Soil Moisture Sensors**
 Firstly, the soil moisture sensors measure the moisture conditions within the soil. Then, the system considers the species of the plant since different types of plants require different moisture levels. Lastly, these measurements can be used to determine suggestions on whether a plant may need additional/less water. For example, a plant that prefers consistently moist soil may require watering sooner than a drought-tolerant plant right next to it. A downside to soil moisture readings is that they are sensitive to external factors like sensor placement, soil composition, and calibration. A mistake in one of these factors can result in inaccurate suggestions. Root Cause uses the capacitive Adafruit STEMMA soil sensor. This sensor has the ability to identify the dielectric change in the soil, which is important for detecting the amount of hydration present. Once this identification takes place, it is transmitted through the circuit interface (I2C) [2]. This process is possible because of the calibration using wet, dry, and damp soil.
+
 <img width="202" height="152" alt="Screenshot 2026-12-11 210043" src="https://github.com/user-attachments/assets/4ff47c52-120d-4e26-9231-77ab9234a806" />
 
 
@@ -73,10 +74,11 @@ flowchart TD
 ## **Plant Imaging** ##
 A camera connected to an edge device can capture images of plant leaves and the growth of the plant over time, ensuring that the structure is healthy and strong. A computer vision model may then analyze the images to identify plant species, detect visible changes in leaf or overall appearance, or compare growth rate/structure across different photographed data.
 
-## **Limitations and Future Developments** ##
+# **Limitations and Future Developments** #
 A disadvantage to edge devices is their limitations in computing power, memory, and energy consumption. Overtime, sustaining them might be time-consuming on its own. To maximize efficiency, developers must therefore balance model accuracy, energy consumption, processing speed, and available hardware resources.
 
 # **Conclusion** #
+Combining IoT, edge computing, and environmental sensors allows technology to improve the quality of a gardener's experience by doing the hidden labor work and by providing insight on the needs of a user's plant. By identifying the deficiency in soil moisture, temperature, and light exposure over time without investing an unnecessary amount of time, Root Cause creates an efficient product that carries most of the trial-and-error burden.
 
 # **Refrences** #
 [1] M. Ayaz, M. Ammad-Uddin, Z. Sharif, A. Mansour, and E. H. M. Aggoune, "Internet-of-Things (IoT)-Based Smart Agriculture: Toward Making the Fields Talk," *IEEE Access*, vol. 7, pp. 129551–129583, 2019, doi: 10.1109/ACCESS.2019.2932609.
