@@ -65,11 +65,15 @@ flowchart TD
 ```
 
 
+## **Plant Imaging** ##
+A camera connected to an edge device can capture images of plant leaves and the growth of the plant over time, ensuring that the structure is healthy and strong. A computer vision model may then analyze the images to identify plant species, detect visible changes in leaf or overall appearance, or compare growth rate/structure across different photographed data.
 
-For example, a camera connected to an edge device can capture images of plant leaves and the growth of the plant over time such that we ensure the structure is healthy and strong. A software model may then analyze the images to identify plant species, detect visible changes in leaf or overall appearance, or compare growth rate/structure across different photographed data.
-A down side to edge devices is that they also have limitations in computing power, memory, and energy consumption. Overtime, sustaining them might be time-consuming on its own. To maximize efficiency, developers must therefore balance model accuracy (data collection and usage), processing speed, and available hardware resources.
+## **Limitations and Future Developments** ##
+A disadvantage to edge devices is their limitations in computing power, memory, and energy consumption. Overtime, sustaining them might be time-consuming on its own. To maximize efficiency, developers must therefore balance model accuracy, energy consumption, processing speed, and available hardware resources.
 
-## **Refrences** ##
+# **Conclusion** #
+
+# **Refrences** #
 [1] M. Ayaz, M. Ammad-Uddin, Z. Sharif, A. Mansour, and E. H. M. Aggoune, "Internet-of-Things (IoT)-Based Smart Agriculture: Toward Making the Fields Talk," *IEEE Access*, vol. 7, pp. 129551–129583, 2019, doi: 10.1109/ACCESS.2019.2932609.
 
 [2] Adafruit Industries, "Adafruit STEMMA Soil Sensor – I2C Capacitive Moisture Sensor," Adafruit Learning System. [Online]. Available: https://learn.adafruit.com/adafruit-stemma-soil-sensor-i2c-capacitive-moisture-sensor
