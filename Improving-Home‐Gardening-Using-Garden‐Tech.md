@@ -8,11 +8,11 @@ The Internet of Things is the integration of sensors, software, and communicatio
 
 # **System Architecture and Data Flow**
 <img width="400" height="400" alt="download" src="https://github.com/user-attachments/assets/78e67ca2-fced-415e-88d9-cbaecfd6a6c4" />
-
+The figure above is system architecture that is specific to Root Cause, but is also similar to other garden-tech archetypes. The RUBIK PI receives information about humidity, temperature, light sensors, and soil moisture through the interconnected sensors. Additionally, Root Cause provides a camera function for visible conditions such as wilting or fragility. Inside this tiny computer is where all the collected data gets processed and transformed into information that is compared with specie-specific requirements that is pulled from a plant database. Eventually, this data reaches the recommendation engine which suggests the most logical course of action for the user's specific plant. Lastly, these suggestions reach the user interface where users can access on a mobile web-application. 
 
 # **Environmental Sensors in Smart Plant Monitoring**
 
-Environmental sensors are the components of plant monitoring systems that convert physical conditions into computable data. 
+Environmental sensors are the components of plant monitoring systems that convert physical conditions into computable data. Firstly, we 
 
 ## **Soil Moisture Sensors**
 
