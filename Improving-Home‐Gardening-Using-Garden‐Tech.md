@@ -1,6 +1,6 @@
 # **Introduction**
 
-Keeping plants healthy can be challenging, especially for beginners who may not understand how environmental conditions affect plant growth. Plant health is mainly composed of soil moisture, temperature, humidity, and sunlight. Without tools that provide accurate information, plant owners may resort to eyeballing or using Chat GPT to diagnose the issue, which often results in overwatering their plants, exposing them to insufficient sunlight, or overlook early signs of disease. The Internet of Things (IoT) connects physical sensors to devices that collect environmental information, and provide more detailed insights into a plant's growing conditions using artificial intelligence. Smart plant monitoring allows users to receive measurements, notifications, and recommendations based on environmental data, instead of relying entirely on observations. One example of this approach is Root Cause, an AI-assisted plant monitoring system that combines environmental sensors and a mobile application to make plant-care more accessible, interactive, and accurate. This article demonstrates the transformation of plant-specific environmental sensor measurements into care recommendations that guide users into making the best decisions for their plants. It also explains the edge computing aspect, and the algorithm behind suggestions. 
+Keeping plants healthy can be challenging, especially for beginners who may not understand how environmental conditions affect plant growth. Plant health is mainly composed of soil moisture, temperature, and sunlight. Without tools that provide accurate information, plant owners may resort to eyeballing or using Chat GPT to diagnose the issue, which often results in overwatering their plants, exposing them to insufficient sunlight, or overlook early signs of disease. The Internet of Things (IoT) connects physical sensors to devices that collect environmental information, and provide more detailed insights into a plant's growing conditions using artificial intelligence. Smart plant monitoring allows users to receive measurements, notifications, and recommendations based on environmental data, instead of relying entirely on observations. One example of this approach is Root Cause, an AI-assisted plant monitoring system that combines environmental sensors and a mobile application to make plant-care more accessible, interactive, and accurate. This article demonstrates the transformation of plant-specific environmental sensor measurements into care recommendations that guide users into making the best decisions for their plants. It also explains the edge computing aspect, and the algorithm behind suggestions. 
 
 # **Background: What Is IoT?**
 
@@ -8,25 +8,30 @@ The Internet of Things is the integration of sensors, software, and communicatio
 
 # **System Architecture and Data Flow**
 <img width="400" height="400" alt="download" src="https://github.com/user-attachments/assets/78e67ca2-fced-415e-88d9-cbaecfd6a6c4" />
-The figure above is system architecture that is specific to Root Cause, but is also similar to other garden-tech archetypes. The RUBIK PI receives information about humidity, temperature, light sensors, and soil moisture through the interconnected sensors. Additionally, Root Cause provides a camera function for visible conditions such as wilting or fragility. Inside this tiny computer is where all the collected data gets processed and transformed into information that is compared with specie-specific requirements that is pulled from a plant database. Eventually, this data reaches the recommendation engine which suggests the most logical course of action for the user's specific plant. Lastly, these suggestions reach the user interface where users can access on a mobile web-application. 
+
+The figure above is system architecture that is specific to Root Cause, but is also similar to other garden-tech archetypes. The RUBIK PI receives information about temperature, light sensors, and soil moisture through the interconnected sensors. Additionally, Root Cause provides a camera function for visible conditions such as wilting or fragility. Inside this tiny computer is where all the collected data gets processed and transformed into information that is compared with specie-specific requirements that is pulled from a plant database. Eventually, this data reaches the recommendation engine which suggests the most logical course of action for the user's specific plant. Lastly, these suggestions reach the user interface where users can access on a mobile web-application. 
 
 # **Environmental Sensors in Smart Plant Monitoring**
 
-Environmental sensors are the components of plant monitoring systems that convert physical conditions into computable data. Firstly, we 
+Environmental sensors are the components of plant monitoring systems that convert physical conditions into computable data. Root Cause uses 3 main sensors: soil moisture, temperature, and light. Technically, a camera is a (visual) fourth sensor.
 
 ## **Soil Moisture Sensors**
 
-Firstly, the soil moisture sensors measure the moisture conditions within the soil. Then, the system considers the species of the plant since different types of plants require different moisture levels. Lastly, these measurements can be used to determine suggestions on whether a plant may need additional/less water. For example, a plant that prefers consistently moist soil may require watering sooner than a drought-tolerant plant right next to it. A downside to soil moisture readings is that they are sensitive to external factors like sensor placement, soil composition, and calibration. A mistake in one of these factors can result in inaccurate suggestions.
+Firstly, the soil moisture sensors measure the moisture conditions within the soil. Then, the system considers the species of the plant since different types of plants require different moisture levels. Lastly, these measurements can be used to determine suggestions on whether a plant may need additional/less water. For example, a plant that prefers consistently moist soil may require watering sooner than a drought-tolerant plant right next to it. A downside to soil moisture readings is that they are sensitive to external factors like sensor placement, soil composition, and calibration. A mistake in one of these factors can result in inaccurate suggestions. Root Cause uses the capacitive Adafruit STEMMA soil sensor. This sensor has the ability to identify the dielectric change in the soil, which is important for detecting the amount of hydration present. Once this identification takes place, it is transmitted through the circuit interface (I2C) [2]. This process is possible because of the calibration using wet, dry, and damp soil.
 
-## **Temperature and Humidity Sensors** 
+## **Temperature Sensors** 
 
-Temperature and humidity sensors measure the surroundings of a plant. Temperature affects processes such as germination, photosynthesis, and growth. Meanwhile, humidity affects evaporation rates, which affect water loss. By continuously monitoring the plant’s surrounding conditions, a smart system can identify when a plant needs adjustments in the temperature, or if there has been undesired temperature change.
+Temperature sensors measure the surroundings of a plant. Temperature affects processes such as germination, photosynthesis, and growth. By continuously monitoring the plant’s surrounding conditions, a smart system can identify when a plant needs adjustments in the temperature, or if there has been undesired temperature change. Root Cause uses the MCP9808 temperature sensor that produces a voltage directly proportional to the temperature through a semiconductor bandgap. This voltage is then converted to intelligible temperature through analog-to-digital conversion. consequently, this number interacts with our previously mentioned I2C where it ranges from -20 °C and 100°C [3].
 
 ## **Light Sensors**
 Light sensors measure the intensity and amount of light reaching a plant.
 Even though light is necessary for photosynthesis, it is important to acknowledge that different plant species have different needs and thresholds. Some plants thrive in direct sunlight, while others grow better under indirect light, or even unnatural light.
-A monitoring system can be helpful in the sense that different times throughout the day will expose the plant to different measures of light and suggest to users whether their plants are receiving suitable light exposure.
-An important note is that the light sensors need to collect data over time because instantaneous light intensity alone does not provide a complete picture. Measurements taken throughout the day may offer a more useful and accurate representation of the plant's overall light exposure and work hand in hand with the current temperature, which is processed by the temperature and humidity sensors. 
+A monitoring system can be helpful due to the varying hours throughout the day will expose the plant to different measures of light.
+An important note is that the light sensors need to collect data over time because instantaneous light intensity alone does not provide a complete picture. Measurements taken throughout the day may offer a more useful and accurate representation of the plant's overall light exposure affects temperature, and so it inevitably works with the temperature sensors.
+Root Cause uses the BH1750 ambient light sensor that has a photodiode which provides an electrical signal. Eventually, the I2C converts that signal into a digital measurement (lux) [4]. Positioning is very important for this sensor since it requires the light exposure near the leaves.
+
+Lastly, all of these sensors are interconnected through 2 signal lines (Serial Data (SDA) and Serial Clock (SCL)) and a communication bus.
+
 
 # **Edge Computing and Artificial Intelligence**
 Usually, systems use traditional cloud-based processes that often send collected data to remote servers for processing. In contrast, edge computing takes a different approach by performing some of the processing closer to where the data is generated instead.
@@ -38,4 +43,10 @@ A down side to edge devices is that they also have limitations in computing powe
 
 ## **Refrences** ##
 [1] M. Ayaz, M. Ammad-Uddin, Z. Sharif, A. Mansour, and E. H. M. Aggoune, "Internet-of-Things (IoT)-Based Smart Agriculture: Toward Making the Fields Talk," *IEEE Access*, vol. 7, pp. 129551–129583, 2019, doi: 10.1109/ACCESS.2019.2932609.
+
+[2] Adafruit Industries, "Adafruit STEMMA Soil Sensor – I2C Capacitive Moisture Sensor," Adafruit Learning System. [Online]. Available: https://learn.adafruit.com/adafruit-stemma-soil-sensor-i2c-capacitive-moisture-sensor
+
+[3] Microchip Technology Inc., "MCP9808: ±0.5°C Maximum Accuracy Digital Temperature Sensor." [Online]. Available: https://www.microchip.com/en-us/product/MCP9808
+
+[4] Adafruit Industries, "Adafruit BH1750 Ambient Light Sensor," Adafruit Learning System. [Online]. Available: https://learn.adafruit.com/adafruit-bh1750-ambient-light-sensor
 
