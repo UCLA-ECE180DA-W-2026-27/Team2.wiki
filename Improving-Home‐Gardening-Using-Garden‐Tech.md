@@ -79,7 +79,7 @@ Instead of applying the same threshold for all plants, this rule-based algorithm
 For example, this algorithm can figure out the minimum and maximum accepted values for moisture levels using calibrations and using preexisting information about the same type of plant. This comparison allows the algorithm to come to a conclusion such that the sensor information reads similar values to the Perenual database values after user-action is taken.
 A similar course of action is taken for each of the sensors.
 
-#Implementation and Testing** #
+# **Implementation and Testing** #
 The software architecture uses python and FastAPI for the backend. For frontend, it uses React and Typescript.
 The frontend provides an interface for the users to be able to communicate with the backend indirectly. 
 In order for accurate testing to take place, individual testing should happen before combined testing. Hardware testing can look like reading measurements of different plants' needs under different environments. Meanwhile, software testing can look like inserting chosen values and acquiring specific recommendations that developers look for.
